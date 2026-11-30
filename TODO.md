@@ -2,7 +2,7 @@
 
 **Scope (2026-09-02):** this file is library, tool and documentation work. Everything to do
 with *running* experiments — datasets, specs, sweeps, write-ups and measurement debt — moved
-to `~/Data/experiments/edsparser/experiment_design.md`, the project that owns them. Moved
+to `~/Experiments/edsparser/experiment_design.md`, the project that owns them. Moved
 items keep their old numbers (0a, 1b, 1c, 2f, 3a, 3d, 3e, 3f, 3g) so references from `docs/`,
 `CLAUDE.md` and the specs still resolve. Closed items are no longer carried here — git
 history has them. What survives of them is **Standing decisions**: choices that constrain the
@@ -88,7 +88,7 @@ Discovered 2026-08-06 on the Mtb panels; the **dominant** cost on assembly-deriv
   **65× the EDS** unfiltered (`tb_p100` 46.0 MB → `tb_p1141` 2 990 MB, i.e. 3.13 billion
   characters for a 4.41 Mb genome), but **4.3 MB → 5.0 MB** filtered — essentially constant,
   which is what saturation of variable sites predicts (210 → 107 new sites per isolate). Full
-  panel × l table in `~/Data/experiments/edsparser/` (`results/tb_p*`, notebook
+  panel × l table in `~/Experiments/edsparser/` (`results/tb_p*`, notebook
   `eds2leds_tb`).
 - **The unfiltered branch loses to storing the genomes.** At 1 141 isolates the unfiltered
   l=100 output is **8.2 GB against a 4.69 GB raw panel** — the index is bigger than
