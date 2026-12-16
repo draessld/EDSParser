@@ -357,7 +357,7 @@ test_seds_trailer_magic() {
     "$TOOL" -i "$VCF" -r "$REF" -o "$TMPDIR/magic.eds" -s "$TMPDIR/magic.seds" 2>/dev/null
     assert_exit_code 0 $? "default (SEDS) exits 0" || return 1
     local magic
-    magic=$(tail -c 28 "$TMPDIR/magic.seds" | head -c 4 | xxd -p | tr -d '\n')
+    magic=$(tail -c 28 "$TMPDIR/magic.seds" | head -c 4 | od -An -tx1 | tr -d ' \n')
     if [ "$magic" != "53454432" ]; then
         echo -e "  ${RED}FAIL${NC}: SEDS_SPARSE trailer magic wrong: got $magic, want 53454432 (SED2)"
         return 1
@@ -382,7 +382,7 @@ test_edz_header_magic() {
     "$TOOL" -i "$VCF" -r "$REF" -o "$TMPDIR/edzmag.eds" -s "$TMPDIR/edzmag.edz" -z 2>/dev/null
     assert_exit_code 0 $? "-z exits 0" || return 1
     local magic
-    magic=$(head -c 4 "$TMPDIR/edzmag.edz" | xxd -p | tr -d '\n')
+    magic=$(head -c 4 "$TMPDIR/edzmag.edz" | od -An -tx1 | tr -d ' \n')
     if [ "$magic" != "45445a00" ]; then
         echo -e "  ${RED}FAIL${NC}: EDZ_SPARSE header magic wrong: got $magic, want 45445a00"
         return 1
@@ -392,7 +392,7 @@ test_edz_header_magic() {
 test_edz_flags_byte() {
     # EDZ_SPARSE flags (bytes 4-5, little-endian) must be 0x0006 = 0600 hex.
     local flags
-    flags=$(dd if="$TMPDIR/edzmag.edz" bs=1 skip=4 count=2 2>/dev/null | xxd -p | tr -d '\n')
+    flags=$(dd if="$TMPDIR/edzmag.edz" bs=1 skip=4 count=2 2>/dev/null | od -An -tx1 | tr -d ' \n')
     if [ "$flags" != "0600" ]; then
         echo -e "  ${RED}FAIL${NC}: EDZ_SPARSE flags wrong: got $flags, want 0600"
         return 1
@@ -438,7 +438,7 @@ test_leds_default_sources_are_dense() {
     assert_exit_code 0 $? "vcf2eds -l 5 (default) exits 0" || return 1
     # Dense SEDS ends with the "SEDN" trailer (5345444e), not the sparse "SED2".
     local magic
-    magic=$(tail -c 20 "$TMPDIR/leds_default.seds" | head -c 4 | xxd -p | tr -d '\n')
+    magic=$(tail -c 20 "$TMPDIR/leds_default.seds" | head -c 4 | od -An -tx1 | tr -d ' \n')
     if [ "$magic" != "5345444e" ]; then
         echo -e "  ${RED}FAIL${NC}: l-EDS default sources not dense SEDN trailer (got $magic)"
         return 1
@@ -455,7 +455,7 @@ test_leds_with_edz_flag_warns_and_falls_back() {
 
     # Must NOT start with EDZ magic — content is plain text SEDS despite .edz name.
     local magic
-    magic=$(head -c 4 "$TMPDIR/leds_edz.edz" | xxd -p | tr -d '\n')
+    magic=$(head -c 4 "$TMPDIR/leds_edz.edz" | od -An -tx1 | tr -d ' \n')
     if [ "$magic" == "45445a00" ]; then
         echo -e "  ${RED}FAIL${NC}: l-EDS -z output has EDZ magic bytes but pipeline can't write EDZ"
         return 1
