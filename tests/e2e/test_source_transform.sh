@@ -161,7 +161,7 @@ test_verify_passes_on_complement_data() {
 test_seds_trailer_records_num_paths() {
     # sparse SEDS from vcf2eds -s ends with "SED2" 28 bytes from EOF.
     local m
-    m=$(tail -c 28 "$TMPDIR/small.seds" | head -c 4 | xxd -p | tr -d '\n')
+    m=$(tail -c 28 "$TMPDIR/small.seds" | head -c 4 | od -An -tx1 | tr -d ' \n')
     [ "$m" == "53454432" ] || { echo -e "  ${RED}FAIL${NC}: sparse SEDS trailer not SED2 (got $m)"; return 1; }
     # num_paths round-trips: converting to EDZ and reading stats agrees with the
     # source (semantic equality already covered; here just assert it loads).
@@ -173,7 +173,7 @@ test_seds_trailer_records_num_paths() {
 # genrandomeds writes a .seds alongside its .eds; use it as a bigger fixture to
 # exercise EDZ bitsets spanning >1 byte (num_paths > 8).
 test_roundtrip_large_pathcount() {
-    genrandomeds --ref-size-mb 1 -v 0.05 --min-context 0 --seed 7 \
+    "$GENEDS" --ref-size-mb 1 -v 0.05 --min-context 0 --seed 7 \
         -o "$TMPDIR/big.eds" >/dev/null 2>&1 || return 1
     [[ -s "$TMPDIR/big.seds" ]] || { echo -e "  ${RED}FAIL${NC}: genrandomeds produced no .seds"; return 1; }
     "$XFORM" -i "$TMPDIR/big.seds"    -o "$TMPDIR/big_rt.edz"  >/dev/null 2>&1 || return 1
